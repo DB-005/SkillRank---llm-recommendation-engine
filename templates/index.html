@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LLM-Enhanced Recommendation Engine</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>🛍️ LLM-Enhanced Recommendation Engine</h1>
+            <div class="stats-bar" id="statsBar">
+                <div class="stat">
+                    <span class="stat-label">Users:</span>
+                    <span class="stat-value" id="totalUsers">-</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Products:</span>
+                    <span class="stat-value" id="totalProducts">-</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-label">Transactions:</span>
+                    <span class="stat-value" id="totalTransactions">-</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <div class="tabs">
+            <button class="tab-btn active" onclick="showTab('personalized')">👤 Personalized</button>
+            <button class="tab-btn" onclick="showTab('search')">🔍 NL Search</button>
+            <button class="tab-btn" onclick="showTab('coldstart')">🆕 Cold Start</button>
+            <button class="tab-btn" onclick="showTab('trending')">🔥 Trending</button>
+        </div>
+
+        <!-- Personalized Recommendations Tab -->
+        <div id="personalized" class="tab-content active">
+            <div class="section">
+                <h2>User Selection</h2>
+                <div class="user-select">
+                    <input type="number" id="userIdInput" placeholder="Enter User ID (e.g., 12346)" value="12346">
+                    <button onclick="loadUserProfile()" class="btn-primary">Load Profile</button>
+                    <button onclick="loadRandomUser()" class="btn-secondary">Random User</button>
+                </div>
+            </div>
+
+            <!-- User Profile -->
+            <div id="userProfileSection" style="display:none;">
+                <div class="section">
+                    <h2>User Profile</h2>
+                    <div class="profile-card" id="profileCard"></div>
+                </div>
+
+                <div class="section">
+                    <h2>🤖 LLM Profile Analysis</h2>
+                    <div class="llm-analysis" id="llmAnalysis"></div>
+                </div>
+
+                <div class="section">
+                    <h2>📦 Personalized Recommendations</h2>
+                    <div class="performance-badge" id="recPerformance"></div>
+                    <div class="recommendations-grid" id="recommendationsGrid"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Natural Language Search Tab -->
+        <div id="search" class="tab-content">
+            <div class="section">
+                <h2>Natural Language Search</h2>
+                <div class="search-box">
+                    <input type="text" id="nlQueryInput" placeholder='Try: "laptops for programming under 60k" or "gift for gamer friend"'>
+                    <button onclick="executeNLSearch()" class="btn-primary">Search</button>
+                </div>
+                <div class="performance-badge" id="searchPerformance"></div>
+            </div>
+
+            <div id="searchResults" class="section" style="display:none;">
+                <h3>🧠 Query Understanding</h3>
+                <div class="query-understanding" id="queryUnderstanding"></div>
+
+                <h3>Search Results</h3>
+                <div class="recommendations-grid" id="searchResultsGrid"></div>
+            </div>
+        </div>
+
+        <!-- Cold Start Tab -->
+        <div id="coldstart" class="tab-content">
+            <div class="section">
+                <h2>Cold Start (New User)</h2>
+                <div class="search-box">
+                    <input type="text" id="coldStartQuery" placeholder='e.g., "Gift for gamer friend" or "Need electronics"'>
+                    <button onclick="executeColdStart()" class="btn-primary">Get Suggestions</button>
+                </div>
+            </div>
+
+            <div id="coldStartResults" class="section" style="display:none;">
+                <h3>🤖 AI Suggestions</h3>
+                <div class="suggestions-box" id="suggestionsBox"></div>
+
+                <h3>Recommended Products</h3>
+                <div class="recommendations-grid" id="coldStartGrid"></div>
+            </div>
+        </div>
+
+        <!-- Trending Tab -->
+        <div id="trending" class="tab-content">
+            <div class="section">
+                <h2>🔥 Trending Products</h2>
+                <button onclick="loadTrending()" class="btn-primary">Refresh</button>
+                <div class="recommendations-grid" id="trendingGrid"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
